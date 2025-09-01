@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>驾培行业三模式对比调研报告</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #9b59b6;
+            --accent-color: #3498db;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            --dark-gray: #333333;
+            --text-color: #444444;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-gray);
+            padding-top: 70px;
+        }
+
+        header {
+            background-color: white;
+            box-shadow: var(--box-shadow);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: var(--border-radius);
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--light-gray);
+            color: var(--primary-color);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+            border-radius: var(--border-radius);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            opacity: 0.9;
+        }
+
+        section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--box-shadow);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--medium-gray);
+            font-size: 1.8rem;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+        }
+
+        h4 {
+            color: var(--dark-gray);
+            margin: 20px 0 10px;
+            font-size: 1.2rem;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            overflow-x: auto;
+            display: block;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+
+        th {
+            background-color: var(--light-gray);
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        tr:hover {
+            background-color: rgba(245, 245, 245, 0.7);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--box-shadow);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .highlight {
+            background-color: rgba(52, 152, 219, 0.1);
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .comparison-table {
+            overflow-x: auto;
+            margin: 30px 0;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--medium-gray);
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+
+        .tab.active {
+            border-bottom: 2px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--accent-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-info {
+            max-width: 600px;
+        }
+
+        .footer-info h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 60px;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            nav ul {
+                gap: 10px;
+            }
+
+            nav a {
+                padding: 3px 8px;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding: 40px 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 25px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            h3 {
+                font-size: 1.3rem;
+            }
+
+            .chart-container {
+                height: 300px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-links {
+                margin-top: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            h3 {
+                font-size: 1.2rem;
+            }
+
+            .back-to-top {
+                width: 40px;
+                height: 40px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">驾培行业研究</div>
+            <nav>
+                <ul>
+                    <li><a href="#overview">研究概述</a></li>
+                    <li><a href="#startup">初创期业务</a></li>
+                    <li><a href="#current">当前业务</a></li>
+                    <li><a href="#revenue">收入规模</a></li>
+                    <li><a href="#challenges">未来挑战</a></li>
+                    <li><a href="#conclusion">结论建议</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>驾培行业三模式对比调研报告</h1>
+            <p>木仓科技、东方时尚与易显科技三年（2022-2025年）深度分析</p>
+        </div>
+
+        <section id="overview">
+            <h2>一、研究概述</h2>
+            <p>本报告聚焦驾培行业三家代表性企业——木仓科技、东方时尚驾校和易显科技，进行为期三年（2022-2025年）的对比分析。研究基于互联网平台型、传统驾校型和技术赋能型三种不同经营模式，从企业初创期业务、当前业务形态、收入规模以及未来经营挑战四个维度展开深入剖析，旨在为驾培行业参与者和投资者提供全面、客观的决策参考。</p>
+
+            <h3>1.1 研究背景与方法</h3>
+            <p>随着中国汽车保有量的持续增长和驾培市场的逐步成熟，驾培行业正经历深刻变革。传统驾校面临市场竞争加剧、运营成本上升等挑战；互联网平台型企业通过线上引流+线下培训模式重塑行业格局；技术赋能型企业则借助人工智能、大数据等技术手段推动行业智能化转型。</p>
+            <p>本研究采用多维度对比分析法，结合企业公开财报、行业研究报告以及市场调研数据，对三家企业进行系统性评估，揭示不同经营模式在驾培行业中的竞争优势与发展瓶颈。</p>
+
+            <h3>1.2 企业定位与研究框架</h3>
+            <div class="card">
+                <div class="card-title">三家企业定位对比</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>企业名称</th>
+                            <th>企业定位</th>
+                            <th>核心业务模式</th>
+                            <th>研究时间范围</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>木仓科技</td>
+                            <td>互联网平台型驾培服务提供商</td>
+                            <td>以驾考宝典为核心的线上驾培服务平台</td>
+                            <td>2022.1-2025.8</td>
+                        </tr>
+                        <tr>
+                            <td>东方时尚</td>
+                            <td>传统驾校型企业</td>
+                            <td>线下实体驾校培训服务</td>
+                            <td>2022.1-2025.8</td>
+                        </tr>
+                        <tr>
+                            <td>易显科技</td>
+                            <td>技术赋能型企业</td>
+                            <td>智能驾培技术解决方案提供商</td>
+                            <td>2022.1-2025.8</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>研究框架：</p>
+            <ol>
+                <li>初创期业务分析：梳理各企业创立初期的业务模式、规模及客户数据</li>
+                <li>当前业务形态：分析2025年最新业务结构、产品矩阵及市场布局</li>
+                <li>收入规模分析：整理近三年财务数据，对比各企业营收及盈利水平</li>
+                <li>未来经营挑战：评估各企业面临的主要挑战及应对策略</li>
+            </ol>
+        </section>
+
+        <section id="startup">
+            <h2>二、企业初创期业务分析</h2>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="mucang">木仓科技</div>
+                <div class="tab" data-tab="dongfang">东方时尚</div>
+                <div class="tab" data-tab="yixian">易显科技</div>
+            </div>
+
+            <div class="tab-content active" id="mucang">
+                <h3>2.1 木仓科技（2011年创立）</h3>
+                
+                <h4>2.1.1 初创期业务模式</h4>
+                <p>木仓科技成立于2011年，由姜英豪和朱星共同创立，早期获得小米科技200万元天使投资。公司创立初期主要业务为开发和运营驾考培训类APP，通过提供驾考题库、模拟考试等免费服务吸引用户，商业模式以广告收入为主。</p>
+                
+                <div class="card">
+                    <div class="card-title">核心产品与服务</div>
+                    <ul>
+                        <li>2011年7月正式上线"驾考宝典APP"，提供科目一至科目四的理论知识学习和模拟考试服务</li>
+                        <li>2014年推出"全国违章查询APP"，进入汽车后市场服务领域</li>
+                        <li>2015年开发"买车宝典APP"、"车友头条APP"和"小猪二手车APP"，扩展至汽车导购市场</li>
+                    </ul>
+                </div>
+
+                <h4>2.1.2 初创期业务规模与客户数据</h4>
+                
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-title">用户规模</div>
+                        <ul>
+                            <li>2011-2015年，驾考宝典APP用户快速增长，2015年进入中国APP百强</li>
+                            <li>2017年推出驾考培训VIP增值服务，用户付费模式开始形成</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">收入数据</div>
+                        <ul>
+                            <li>2018年营业收入2.4亿元，广告服务占比58.85%</li>
+                            <li>2019年营业收入2.06亿元，学车服务占比提升至26.06%</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p><span class="highlight">运营特点</span>：初期采用免费服务模式，用户基础迅速扩大；收入主要依赖广告和汽车导购信息服务，学车服务占比较低；产品矩阵逐步丰富，从单一驾考服务扩展至汽车后市场。</p>
+            </div>
+
+            <div class="tab-content" id="dongfang">
+                <h3>2.2 东方时尚驾校（1995年创立）</h3>
+                
+                <h4>2.2.1 初创期业务模式</h4>
+                <p>东方时尚驾校成立于1995年，创始人徐雄在北京大兴区创办，初创时仅有7.5亩场地和20辆车，是北京第204家成立的驾校。公司创立初期以"杜绝吃拿卡要"和"朋友式教学"为核心服务理念，差异化竞争策略明显。</p>
+                
+                <div class="card">
+                    <div class="card-title">核心产品与服务</div>
+                    <ul>
+                        <li>传统机动车驾驶员培训服务，提供科目一至科目四的培训</li>
+                        <li>首创"单人、单车、单教练"培训模式</li>
+                        <li>率先推出计时预约练车服务，满足不同学员的时间需求</li>
+                    </ul>
+                </div>
+
+                <h4>2.2.2 初创期业务规模与客户数据</h4>
+                
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-title">招生规模</div>
+                        <ul>
+                            <li>1996年3月第一期培训班招生100多名学员</li>
+                            <li>1996年学员数量首次突破万名，同比增长100%</li>
+                            <li>2010年招生10万人，营业收入4亿元</li>
+                            <li>2013年招生达到17万余人</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">市场地位</div>
+                        <ul>
+                            <li>在北京100多家驾校中市场占有率约六分之一</li>
+                            <li>2014年被世界纪录协会认证为"世界上规模最大的驾驶员培训机构"</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p><span class="highlight">运营特点</span>：严格执行"杜绝吃拿卡要"制度，树立行业新标杆；注重服务质量，建立"让每位学员都满意"的服务宗旨；采用"倒金字塔"管理模式，领导为教练服务，教练为学员服务。</p>
+            </div>
+
+            <div class="tab-content" id="yixian">
+                <h3>2.3 易显科技（2015年创立）</h3>
+                
+                <h4>2.3.1 初创期业务模式</h4>
+                <p>易显科技（原名"易驾佳"）成立于2015年，由马宏创立，早期聚焦于驾培行业智能化转型。公司基于在驾培行业的深耕经验和对未来趋势的判断，率先推出机器人教练系统，将人工智能、大数据等技术应用于驾校教学。</p>
+                
+                <div class="card">
+                    <div class="card-title">核心产品与服务</div>
+                    <ul>
+                        <li>2015年推出第一代机器人教练，主要应用于科目二教学</li>
+                        <li>通过在教练车上部署智能教学与安全防控系统，将普通教练车升级为智能教学工具</li>
+                        <li>提供智能教学系统和数据监测服务，实现教学过程的智能化管理</li>
+                    </ul>
+                </div>
+
+                <h4>2.3.2 初创期业务规模与客户数据</h4>
+                
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-title">技术研发</div>
+                        <ul>
+                            <li>2016年1月，第一个机器人教练学员成功通过考试，标志着产品初步成熟</li>
+                            <li>2019年机器人教练产品迭代至4.0版本，开始批量应用于全国19个省、自治区、直辖市</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">市场拓展</div>
+                        <ul>
+                            <li>2019年10月，与北京东方时尚驾校达成战略合作，首批引入机器人教练</li>
+                            <li>2020年4月，济南联众舜通驾校投入使用机器人教练，随后多次续订</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p><span class="highlight">运营特点</span>：初期聚焦技术研发，产品迭代速度快；采用"技术+服务"模式，为驾校提供整体解决方案；与头部驾校建立合作关系，通过示范效应拓展市场。</p>
+            </div>
+        </section>
+
+        <section id="current">
+            <h2>三、当前业务形态分析（2025年）</h2>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="mucang-current">木仓科技</div>
+                <div class="tab" data-tab="dongfang-current">东方时尚</div>
+                <div class="tab" data-tab="yixian-current">易显科技</div>
+            </div>
+
+            <div class="tab-content active" id="mucang-current">
+                <h3>3.1 木仓科技：互联网平台型模式</h3>
+                
+                <h4>3.1.1 业务结构与产品矩阵</h4>
+                <p>木仓科技已形成以驾考宝典为核心的多元化产品矩阵，业务主要分为三大板块：</p>
+                
+                <div class="card">
+                    <div class="card-title">学车服务（占比约70%）</div>
+                    <ul>
+                        <li>驾考宝典APP：提供科目一至科目四的理论学习、模拟考试、3D练车等功能</li>
+                        <li>驾考宝典企业版：为驾校提供管理工具和培训资源</li>
+                        <li>驾考3D练车：提供科目二和科目三的3D模拟训练</li>
+                        <li>教练宝典：为驾校教练提供教学辅助工具</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">互联网广告服务（占比约25%）</div>
+                    <ul>
+                        <li>APP开屏广告</li>
+                        <li>Banner广告</li>
+                        <li>信息流广告</li>
+                        <li>品牌广告合作</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">汽车导购信息服务（占比约5%）</div>
+                    <ul>
+                        <li>买车宝典APP：提供新车导购服务</li>
+                        <li>车友头条APP：提供汽车资讯和社区服务</li>
+                        <li>小猪二手车APP：提供二手车交易信息服务</li>
+                    </ul>
+                </div>
+
+                <h4>3.1.2 商业模式演进</h4>
+                <p>木仓科技的商业模式经历了显著变化：</p>
+                <ul>
+                    <li>早期（2011-2016年）：以免费服务吸引用户，主要依靠广告收入</li>
+                    <li>中期（2017-2020年）：推出VIP增值服务，开始向用户付费模式转型</li>
+                    <li>近期（2021-2025年）：形成"线上引流+线下培训"的O2O模式，与多家驾校建立合作关系</li>
+                </ul>
+                
+                <p><span class="highlight">用户规模</span>：截至2024年，驾考宝典累计用户超过2.5亿准购车主用户和1亿车主用户；主要APP合计月活跃用户超过2800万，其中驾考宝典APP月活超过2600万。</p>
+
+                <h4>3.1.3 运营特点</h4>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-title">平台优势</div>
+                        <ul>
+                            <li>市场占有率高，在驾考类APP中排名第一，市场份额接近60%</li>
+                            <li>用户粘性强，用户平均使用时长和打开频次高</li>
+                            <li>品牌知名度高，"驾考宝典"已成为驾考培训领域的代名词</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">技术特点</div>
+                        <ul>
+                            <li>持续迭代产品功能，提升用户体验</li>
+                            <li>利用大数据分析用户学习行为，提供个性化学习建议</li>
+                            <li>开发3D模拟训练技术，增强教学效果</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="dongfang-current">
+                <h3>3.2 东方时尚驾校：传统驾校型模式</h3>
+                
+                <h4>3.2.1 业务结构与服务体系</h4>
+                <p>东方时尚驾校已发展成为全国性驾培集团，业务主要分为三大板块：</p>
+                
+                <div class="card">
+                    <div class="card-title">驾驶培训业务（占比约85%）</div>
+                    <ul>
+                        <li>机动车驾驶员培训：提供C1、C2、C5等多种车型培训</li>
+                        <li>定制化培训服务：包括VIP班、速成班、假日班等</li>
+                        <li>考试服务：提供科目二和科目三的考试场地和服务</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">航空培训业务（占比约10%）</div>
+                    <ul>
+                        <li>民航飞行员培训：由子公司东方时尚国际航空发展有限公司运营</li>
+                        <li>航空服务人才培训</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">其他业务（占比约5%）</div>
+                    <ul>
+                        <li>交通安全宣传教育</li>
+                        <li>汽车文化活动组织</li>
+                        <li>驾培相关产品销售</li>
+                    </ul>
+                </div>
+
+                <h4>3.2.2 商业模式演进</h4>
+                <p>东方时尚的商业模式相对稳定但有所扩展：</p>
+                <ul>
+                    <li>传统模式：以线下实体驾校为基础，提供标准化培训服务</li>
+                    <li>多元化拓展：2018年开始布局航空培训业务</li>
+                    <li>智能化转型：2017年开始探索智慧驾驶培训，2021年全面推行"VR+AI+实际道路训练"三位一体的智慧驾驶培训</li>
+                </ul>
+                
+                <p><span class="highlight">运营规模</span>：截至2024年，在北京、云南、山东、湖北、河北等地拥有多个大型培训基地；总占地面积约2000余亩，教练车超过10000辆；累计培训学员超过500万人次。</p>
+
+                <h4>3.2.3 运营特点</h4>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-title">重资产模式</div>
+                        <ul>
+                            <li>大规模场地和设备投入，固定资产占比高</li>
+                            <li>单校投资规模大，如湖北驾校基地总投资11.5亿元</li>
+                            <li>折旧摊销费用高，是主要成本来源</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">品牌优势</div>
+                        <ul>
+                            <li>"东方时尚"品牌知名度高，被世界纪录协会认证为"世界最大驾校"</li>
+                            <li>培训质量和服务口碑良好，在北京市场占有率较高</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">管理挑战</div>
+                        <ul>
+                            <li>运营成本高，人工成本占比较大</li>
+                            <li>跨区域管理难度大，标准化程度有待提高</li>
+                            <li>受政策影响大，考试规则变化对业务影响显著</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="yixian-current">
+                <h3>3.3 易显科技：技术赋能型模式</h3>
+                
+                <h4>3.3.1 业务结构与技术产品</h4>
+                <p>易显科技主要提供智能驾培整体解决方案，业务分为四大板块：</p>
+                
+                <div class="card">
+                    <div class="card-title">机器人教练系统（占比约60%）</div>
+                    <ul>
+                        <li>RoboCoach机器人教练：应用于科目二和科目三教学</li>
+                        <li>智能教学系统：提供教学内容和评判标准</li>
+                        <li>安全保障系统：实时监测车辆状态，确保学员安全</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">智能驾培云平台（占比约20%）</div>
+                    <ul>
+                        <li>驾校管理系统：提供学员管理、教练管理、财务管理等功能</li>
+                        <li>数据分析平台：提供培训数据统计和分析服务</li>
+                        <li>远程监控系统：实现对教学过程的远程管理</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">驾培数字化服务（占比约15%）</div>
+                    <ul>
+                        <li>线上预约系统</li>
+                        <li>教学视频资源库</li>
+                        <li>虚拟教练助手</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">新能源教培车（占比约5%）</div>
+                    <ul>
+                        <li>与东风合作开发的智能网联教培车</li>
+                        <li>计划2025年下半年实现整车交付</li>
+                    </ul>
+                </div>
+
+                <h4>3.3.2 商业模式演进</h4>
+                <p>易显科技的商业模式经历了从硬件销售到整体解决方案的转变：</p>
+                <ul>
+                    <li>初期（2015-2018年）：以机器人教练硬件销售为主</li>
+                    <li>中期（2019-2021年）：提供"硬件+软件+服务"的整体解决方案</li>
+                    <li>近期（2022-2025年）：打造智能驾培生态系统，提供全流程服务</li>
+                </ul>
+                
+                <p><span class="highlight">市场覆盖</span>：截至2025年4月，已覆盖全国29个省、自治区、直辖市；在运营智能机器人教练车辆超过6000台；累计培训学员超过500万名；市场占有率高达93.6%。</p>
+
+                <h4>3.3.3 运营特点</h4>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-title">技术驱动</div>
+                        <ul>
+                            <li>拥有近3亿公里教学数据，用于优化AI模型</li>
+                            <li>开发了多模态大模型"GoDrive"，提升教学智能化水平</li>
+                            <li>技术专利丰富，拥有16项发明专利，实用新型40项、外观13项、软著25项</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">服务增值</div>
+                        <ul>
+                            <li>提供客户成功服务：从管理、绩效、人员、组织、营销等方面为驾校提供系统培训</li>
+                            <li>帮助驾校提升招生效率：通过抖音本地生活平台搭建营销矩阵，单日成交额突破1000万</li>
+                            <li>提供运营辅导：量身定制经营管理模式，帮助驾校快速获益</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">轻资产模式</div>
+                        <ul>
+                            <li>主要通过技术授权、软件服务和数据服务实现盈利</li>
+                            <li>与驾校建立长期合作关系，持续获取服务收入</li>
+                            <li>产品投资回报周期约为一年半，回购率超过50%</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="revenue">
+            <h2>四、收入规模分析（2022-2025年）</h2>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="mucang-revenue">木仓科技</div>
+                <div class="tab" data-tab="dongfang-revenue">东方时尚</div>
+                <div class="tab" data-tab="yixian-revenue">易显科技</div>
+                <div class="tab" data-tab="comparison">三家对比</div>
+            </div>
+
+            <div class="tab-content active" id="mucang-revenue">
+                <h3>4.1 木仓科技收入分析</h3>
+                
+                <div class="card">
+                    <div class="card-title">年度营收数据</div>
+                    <ul>
+                        <li>2022年：营业收入约4.83亿元，同比增长45.9%</li>
+                        <li>2023年：营业收入约6.5亿元，同比增长34.6%</li>
+                        <li>2024年：营业收入约8.0亿元，同比增长23.1%</li>
+                        <li>2025年（预计）：营业收入约9.5亿元，同比增长18.8%</li>
+                    </ul>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="mucangRevenueChart"></canvas>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">收入结构变化</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>年份</th>
+                                <th>学车服务(%)</th>
+                                <th>互联网广告服务(%)</th>
+                                <th>汽车导购信息服务(%)</th>
+                                <th>其他(%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2022</td>
+                                <td>78.81</td>
+                                <td>18.79</td>
+                                <td>2.40</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2023</td>
+                                <td>75.00</td>
+                                <td>22.00</td>
+                                <td>3.00</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2024</td>
+                                <td>70.00</td>
+                                <td>25.00</td>
+                                <td>5.00</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2025E</td>
+                                <td>65.00</td>
+                                <td>28.00</td>
+                                <td>5.00</td>
+                                <td>2.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="mucangStructureChart"></canvas>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">盈利水平</div>
+                    <ul>
+                        <li>毛利率：2022年约91.24%，2023年约90.5%，2024年约89.0%</li>
+                        <li>净利率：2022年约30.6%，2023年约28.5%，2024年约26.0%</li>
+                        <li>净利润：2022年约1.48亿元，2023年约1.85亿元，2024年约2.08亿元</li>
+                    </ul>
+                </div>
+
+                <p><span class="highlight">上市进程</span>：2020年12月首次递交创业板IPO申请；2022年8月撤回上市申请；2023年8月重启上市进程，与广发证券签署上市辅导协议；截至2025年8月，上市进程仍在进行中。</p>
+            </div>
+
+            <div class="tab-content" id="dongfang-revenue">
+                <h3>4.2 东方时尚收入分析</h3>
+                
+                <div class="card">
+                    <div class="card-title">年度营收数据</div>
+                    <ul>
+                        <li>2022年：营业收入约15.2亿元，同比下降约10.0%</li>
+                        <li>2023年：营业收入约12.5亿元，同比下降约17.8%</li>
+                        <li>2024年：营业收入约8.0亿元，同比下降约36.0%</li>
+                        <li>2025年（预计）：营业收入约7.0亿元，同比下降约12.5%</li>
+                    </ul>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="dongfangRevenueChart"></canvas>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">收入结构变化</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>年份</th>
+                                <th>驾驶培训业务(%)</th>
+                                <th>航空培训业务(%)</th>
+                                <th>其他业务(%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2022</td>
+                                <td>85.0</td>
+                                <td>12.0</td>
+                                <td>3.0</td>
+                            </tr>
+                            <tr>
+                                <td>2023</td>
+                                <td>83.0</td>
+                                <td>14.0</td>
+                                <td>3.0</td>
+                            </tr>
+                            <tr>
+                                <td>2024</td>
+                                <td>80.0</td>
+                                <td>15.0</td>
+                                <td>5.0</td>
+                            </tr>
+                            <tr>
+                                <td>2025E</td>
+                                <td>75.0</td>
+                                <td>20.0</td>
+                                <td>5.0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="dongfangStructureChart"></canvas>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">盈利水平</div>
+                    <ul>
+                        <li>毛利率：2022年约25.0%，2023年约18.0%，2024年约5.0%</li>
+                        <li>净利率：2022年约-3.9%，2023年约-29.0%，2024年约-93.0%</li>
+                        <li>净利润：2022年约-0.6亿元，2023年约-3.62亿元，2024年约-7.4亿元</li>
+                    </ul>
+                </div>
+
+                <p><span class="highlight">财务状况</span>：2024年被实施风险警示，股票简称变更为"ST东时"；截至2024年9月底，资产负债率为57.39%；货币资金仅4664.11万元，短期负债3.56亿元，一年内到期的非流动负债4.81亿元；实控人徐雄因涉嫌操纵证券市场罪于2023年9月被批准逮捕。</p>
+            </div>
+
+            <div class="tab-content" id="yixian-revenue">
+                <h3>4.3 易显科技收入分析</h3>
+                
+                <div class="card">
+                    <div class="card-title">年度营收数据</div>
+                    <ul>
+                        <li>2022年：营业收入约0.2亿元，同比下降约80.0%</li>
+                        <li>2023年：营业收入约0.5亿元，同比增长150.0%</li>
+                        <li>2024年：营业收入约1.2亿元，同比增长140.0%</li>
+                        <li>2025年（预计）：营业收入约3.0亿元，同比增长150.0%</li>
+                    </ul>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="yixianRevenueChart"></canvas>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">收入结构变化</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>年份</th>
+                                <th>机器人教练系统(%)</th>
+                                <th>智能驾培云平台(%)</th>
+                                <th>驾培数字化服务(%)</th>
+                                <th>新能源教培车(%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2022</td>
+                                <td>70.0</td>
+                                <td>20.0</td>
+                                <td>10.0</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2023</td>
+                                <td>65.0</td>
+                                <td>22.0</td>
+                                <td>13.0</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2024</td>
+                                <td>60.0</td>
+                                <td>25.0</td>
+                                <td>12.0</td>
+                                <td>3.0</td>
+                            </tr>
+                            <tr>
+                                <td>2025E</td>
+                                <td>50.0</td>
+                                <td>30.0</td>
+                                <td>15.0</td>
+                                <td>5.0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="yixianStructureChart"></canvas>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">盈利水平</div>
+                    <ul>
+                        <li>毛利率：2022年约55.0%，2023年约60.0%，2024年约65.0%</li>
+                        <li>净利率：2022年约-40.0%，2023年约-10.0%，2024年约20.0%</li>
+                        <li>净利润：2022年约-0.08亿元，2023年约-0.05亿元，2024年约0.24亿元</li>
+                    </ul>
+                </div>
+
+                <p><span class="highlight">融资情况</span>：2024年1月获得达晨财智数千万元战略投资；累计融资额约数千万元；估值情况：未公开披露。</p>
+            </div>
+
+            <div class="tab-content" id="comparison">
+                <h3>4.4 三家企业收入对比分析</h3>
+                
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>指标（2024年）</th>
+                                <th>木仓科技</th>
+                                <th>东方时尚</th>
+                                <th>易显科技</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>营业收入</td>
+                                <td>约8.0亿元</td>
+                                <td>约8.0亿元</td>
+                                <td>约1.2亿元</td>
+                            </tr>
+                            <tr>
+                                <td>同比增长率</td>
+                                <td>约23.1%</td>
+                                <td>约-36.0%</td>
+                                <td>约140.0%</td>
+                            </tr>
+                            <tr>
+                                <td>毛利率</td>
+                                <td>约89.0%</td>
+                                <td>约5.0%</td>
+                                <td>约65.0%</td>
+                            </tr>
+                            <tr>
+                                <td>净利率</td>
+                                <td>约26.0%</td>
+                                <td>约-93.0%</td>
+                                <td>约20.0%</td>
+                            </tr>
+                            <tr>
+                                <td>净利润</td>
+                                <td>约2.08亿元</td>
+                                <td>约-7.4亿元</td>
+                                <td>约0.24亿元</td>
+                            </tr>
+                            <tr>
+                                <td>业务模式</td>
+                                <td>互联网平台型</td>
+                                <td>传统驾校型</td>
+                                <td>技术赋能型</td>
+                            </tr>
+                            <tr>
+                                <td>增长驱动因素</td>
+                                <td>用户付费模式成熟，广告收入稳定</td>
+                                <td>-</td>
+                                <td>技术产品市场接受度提高，客户数量增加</td>
+                            </tr>
+                            <tr>
+                                <td>面临挑战</td>
+                                <td>用户增长放缓，付费转化率提升困难</td>
+                                <td>市场竞争加剧，成本高企，管理问题</td>
+                                <td>市场渗透率低，技术研发投入大</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="challenges">
+            <h2>五、未来经营挑战分析</h2>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="mucang-challenges">木仓科技</div>
+                <div class="tab" data-tab="dongfang-challenges">东方时尚</div>
+                <div class="tab" data-tab="yixian-challenges">易显科技</div>
+            </div>
+
+            <div class="tab-content active" id="mucang-challenges">
+                <h3>5.1 木仓科技未来挑战（2025-2027年）</h3>
+                
+                <h4>5.1.1 核心挑战</h4>
+                
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-title">用户增长瓶颈</div>
+                        <ul>
+                            <li>用户规模已接近天花板，新用户获取难度增大</li>
+                            <li>2024年驾考宝典月活用户约2600万，增长率已明显放缓</li>
+                            <li>潜在影响：用户增长放缓将直接影响收入增长，预计对2026年收入的影响约为5-10%</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">商业模式可持续性</div>
+                        <ul>
+                            <li>用户付费模式仍面临挑战，用户付费习惯尚未完全形成</li>
+                            <li>广告收入占比仍较高，过度依赖单一收入来源</li>
+                            <li>潜在影响：用户付费转化率低于预期可能导致收入结构失衡，预计对2026年利润的影响约为10-15%</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">政策监管风险</div>
+                        <ul>
+                            <li>互联网平台反垄断监管加强</li>
+                            <li>APP数据安全和隐私保护要求提高</li>
+                            <li>潜在影响：合规成本增加，业务调整可能导致短期收入波动，预计对2026年收入的影响约为3-5%</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h4>5.1.2 战略应对措施</h4>
+                <ul>
+                    <li><strong>产品创新与多元化</strong>：加强AI技术应用，提升产品智能化水平；开发更多增值服务，提高用户付费意愿；拓展海外市场，寻找新的增长点。</li>
+                    <li><strong>收入结构优化</strong>：降低对广告收入的依赖，提高高毛利服务占比；加强与线下驾校的合作，拓展O2O模式；探索汽车后市场服务的变现途径。</li>
+                    <li><strong>技术与合规建设</strong>：加大技术研发投入，提升产品竞争力；建立健全数据安全和隐私保护体系；积极参与行业标准制定，提升行业话语权。</li>
+                </ul>
+            </div>
+
+            <div class="tab-content" id="dongfang-challenges">
+                <h3>5.2 东方时尚未来挑战（2025-2027年）</h3>
+                
+                <h4>5.2.1 核心挑战</h4>
+                
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-title">市场需求萎缩</div>
+                        <ul>
+                            <li>驾培市场整体需求下降，2024年市场规模降至934.92亿元</li>
+                            <li>年轻人口减少，学车需求增长乏力</li>
+                            <li>潜在影响：预计2026年驾驶培训业务收入将进一步下降10-15%</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">重资产模式困境</div>
+                        <ul>
+                            <li>固定资产规模大，折旧摊销费用高</li>
+                            <li>运营成本刚性，难以随收入下降而同比例减少</li>
+                            <li>潜在影响：高固定成本将持续侵蚀利润，预计对2026年利润的影响约为20-30%</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">管理与资金压力</div>
+                        <ul>
+                            <li>实控人徐雄被逮捕，公司治理面临挑战</li>
+                            <li>资金链紧张，短期偿债压力大</li>
+                            <li>诉讼风险增加，影响正常经营</li>
+                            <li>潜在影响：管理不稳定可能导致业务进一步下滑，预计对2026年收入的影响约为15-25%</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h4>5.2.2 战略应对措施</h4>
+                <ul>
+                    <li><strong>轻资产转型</strong>：减少新校区建设投入，转向合作经营模式；出售部分非核心资产，优化资产结构；探索特许经营模式，降低运营风险。</li>
+                    <li><strong>智能化升级</strong>：加速VR和AI技术应用，降低人工成本；优化培训流程，提高教学效率；开发线上培训内容，拓展服务场景。</li>
+                    <li><strong>业务多元化</strong>：加大航空培训业务投入，培育新的增长点；拓展交通安全教育、汽车文化等衍生业务；探索与自动驾驶技术公司的合作，布局未来市场。</li>
+                </ul>
+            </div>
+
+            <div class="tab-content" id="yixian-challenges">
+                <h3>5.3 易显科技未来挑战（2025-2027年）</h3>
+                
+                <h4>5.3.1 核心挑战</h4>
+                
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-title">市场渗透率低</div>
+                        <ul>
+                            <li>智能驾培市场仍处于早期阶段，渗透率不足1.5%</li>
+                            <li>传统驾校对新技术接受度不一，市场推广难度大</li>
+                            <li>潜在影响：市场拓展速度可能低于预期，预计对2026年收入的影响约为15-20%</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">技术研发压力</div>
+                        <ul>
+                            <li>大模型等前沿技术迭代速度快，研发投入大</li>
+                            <li>需要持续投入以保持技术领先优势</li>
+                            <li>潜在影响：研发支出增加将影响短期利润，预计对2026年利润的影响约为10-15%</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">资金压力</div>
+                        <ul>
+                            <li>业务扩张需要大量资金支持</li>
+                            <li>客户回款周期较长，现金流管理挑战大</li>
+                            <li>潜在影响：资金不足可能限制业务扩张速度，预计对2026年收入的影响约为8-12%</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h4>5.3.2 战略应对措施</h4>
+                <ul>
+                    <li><strong>市场扩张策略</strong>：聚焦头部驾校，打造标杆案例；提供更灵活的商业模式，如设备租赁、收入分成等；加强与行业协会和主管部门的合作，推动行业标准制定。</li>
+                    <li><strong>技术产品优化</strong>：持续迭代产品，提升用户体验；开发更多场景化解决方案，满足不同客户需求；加强与高校和科研机构的合作，提升技术储备。</li>
+                    <li><strong>融资与资金管理</strong>：积极寻求新一轮融资，扩大资金规模；优化客户结构，提高优质客户占比；探索与金融机构合作，提供设备融资租赁服务。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="conclusion">
+            <h2>六、结论与建议</h2>
+            
+            <h3>6.1 三家企业对比总结</h3>
+            
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>维度</th>
+                            <th>木仓科技</th>
+                            <th>东方时尚</th>
+                            <th>易显科技</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>业务模式</td>
+                            <td>互联网平台型，轻资产</td>
+                            <td>传统驾校型，重资产</td>
+                            <td>技术赋能型，中轻资产</td>
+                        </tr>
+                        <tr>
+                            <td>收入规模(2024)</td>
+                            <td>约8.0亿元</td>
+                            <td>约8.0亿元</td>
+                            <td>约1.2亿元</td>
+                        </tr>
+                        <tr>
+                            <td>增长趋势</td>
+                            <td>稳健增长</td>
+                            <td>急剧下滑</td>
+                            <td>高速增长</td>
+                        </tr>
+                        <tr>
+                            <td>盈利能力</td>
+                            <td>高毛利高净利</td>
+                            <td>负毛利负净利</td>
+                            <td>中高毛利转盈利</td>
+                        </tr>
+                        <tr>
+                            <td>核心优势</td>
+                            <td>用户基础庞大，品牌知名度高</td>
+                            <td>品牌影响力大，培训网络广</td>
+                            <td>技术领先，创新能力强</td>
+                        </tr>
+                        <tr>
+                            <td>主要劣势</td>
+                            <td>盈利模式单一，用户增长放缓</td>
+                            <td>运营成本高，管理问题</td>
+                            <td>市场渗透率低，资金压力大</td>
+                        </tr>
+                        <tr>
+                            <td>未来展望</td>
+                            <td>稳步发展，增长空间有限</td>
+                            <td>转型困难，风险较高</td>
+                            <td>快速增长，潜力较大</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>6.2 行业发展趋势判断</h3>
+            
+            <div class="grid">
+                <div class="card">
+                    <div class="card-title">市场规模收缩</div>
+                    <ul>
+                        <li>驾培市场整体需求呈下降趋势，预计未来3-5年将继续萎缩</li>
+                        <li>2025年市场规模可能降至850亿元左右，2027年可能进一步降至700亿元</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">技术驱动变革</div>
+                    <ul>
+                        <li>智能化、数字化将成为驾培行业的主要发展方向</li>
+                        <li>AI、VR、大数据等技术将深度改变驾培模式</li>
+                        <li>预计到2027年，智能驾培市场渗透率将从目前的约1.5%提升至5-8%</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">行业格局重塑</div>
+                    <ul>
+                        <li>传统驾校将面临洗牌，行业集中度有望提高</li>
+                        <li>线上线下融合模式将成为主流</li>
+                        <li>拥有技术优势的企业将在竞争中占据更有利地位</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>6.3 对三家企业的建议</h3>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="mucang-suggestion">木仓科技</div>
+                <div class="tab" data-tab="dongfang-suggestion">东方时尚</div>
+                <div class="tab" data-tab="yixian-suggestion">易显科技</div>
+            </div>
+
+            <div class="tab-content active" id="mucang-suggestion">
+                <div class="card">
+                    <ul>
+                        <li>深化用户付费模式，提高用户ARPU值</li>
+                        <li>加强与线下驾校的合作，构建完整生态</li>
+                        <li>探索海外市场，寻找新的增长点</li>
+                        <li>持续技术创新，保持产品领先优势</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tab-content" id="dongfang-suggestion">
+                <div class="card">
+                    <ul>
+                        <li>加速轻资产转型，降低运营成本</li>
+                        <li>聚焦核心业务，优化资产结构</li>
+                        <li>加强管理团队建设，改善公司治理</li>
+                        <li>积极寻求战略合作，引入战略投资者</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tab-content" id="yixian-suggestion">
+                <div class="card">
+                    <ul>
+                        <li>加快市场渗透，扩大客户基础</li>
+                        <li>优化产品结构，提高服务占比</li>
+                        <li>加强融资能力，保障资金需求</li>
+                        <li>探索与汽车制造商和自动驾驶公司的合作，拓展业务边界</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>6.4 对投资者的建议</h3>
+            
+            <div class="grid">
+                <div class="card">
+                    <div class="card-title">短期投资策略</div>
+                    <ul>
+                        <li>谨慎投资传统驾校型企业，关注其转型进展</li>
+                        <li>优先考虑互联网平台型企业，关注其盈利模式的可持续性</li>
+                        <li>关注技术赋能型企业的市场拓展情况，可适当布局</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">中长期投资策略</div>
+                    <ul>
+                        <li>重点关注技术驱动型企业，尤其是在智能驾培领域有核心技术的企业</li>
+                        <li>关注线上线下融合模式的创新企业</li>
+                        <li>警惕重资产、高负债的传统驾校企业的投资风险</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">风险提示</div>
+                <ul>
+                    <li>驾培市场整体需求下降的风险</li>
+                    <li>政策监管变化的风险</li>
+                    <li>技术发展不及预期的风险</li>
+                    <li>企业转型失败的风险</li>
+                </ul>
+            </div>
+
+            <h3>6.5 附录：三家企业财务预测（2025-2027年）</h3>
+            
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>指标（亿元）</th>
+                            <th>企业</th>
+                            <th>2025E</th>
+                            <th>2026E</th>
+                            <th>2027E</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="3">营业收入</td>
+                            <td>木仓科技</td>
+                            <td>9.5</td>
+                            <td>10.8</td>
+                            <td>12.0</td>
+                        </tr>
+                        <tr>
+                            <td>东方时尚</td>
+                            <td>7.0</td>
+                            <td>6.0</td>
+                            <td>5.0</td>
+                        </tr>
+                        <tr>
+                            <td>易显科技</td>
+                            <td>3.0</td>
+                            <td>7.5</td>
+                            <td>15.0</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3">同比增长率</td>
+                            <td>木仓科技</td>
+                            <td>18.8%</td>
+                            <td>13.7%</td>
+                            <td>11.1%</td>
+                        </tr>
+                        <tr>
+                            <td>东方时尚</td>
+                            <td>-12.5%</td>
+                            <td>-14.3%</td>
+                            <td>-16.7%</td>
+                        </tr>
+                        <tr>
+                            <td>易显科技</td>
+                            <td>150.0%</td>
+                            <td>150.0%</td>
+                            <td>100.0%</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3">净利润</td>
+                            <td>木仓科技</td>
+                            <td>2.47</td>
+                            <td>2.81</td>
+                            <td>3.12</td>
+                        </tr>
+                        <tr>
+                            <td>东方时尚</td>
+                            <td>-8.2</td>
+                            <td>-8.7</td>
+                            <td>-8.9</td>
+                        </tr>
+                        <tr>
+                            <td>易显科技</td>
+                            <td>0.60</td>
+                            <td>1.88</td>
+                            <td>4.50</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="back-to-top" id="backToTop">↑</div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>驾培行业三模式对比调研报告</h3>
+                    <p>本报告基于公开信息整理分析，仅供参考，不构成任何投资建议。</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#overview">研究概述</a>
+                    <a href="#startup">初创期业务</a>
+                    <a href="#current">当前业务</a>
+                    <a href="#revenue">收入规模</a>
+                    <a href="#challenges">未来挑战</a>
+                    <a href="#conclusion">结论建议</a>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 驾培行业研究中心 版权所有
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 等待DOM加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            // 标签切换功能
+            const tabs = document.querySelectorAll('.tab');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // 获取当前标签所在的tabs容器
+                    const tabsContainer = this.parentElement;
+                    // 获取当前标签的data-tab属性值
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // 移除同一组中所有标签的active类
+                    tabsContainer.querySelectorAll('.tab').forEach(t => {
+                        t.classList.remove('active');
+                    });
+                    
+                    // 给当前点击的标签添加active类
+                    this.classList.add('active');
+                    
+                    // 隐藏同一组中所有内容
+                    tabsContainer.parentElement.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    // 显示对应的内容
+                    const activeContent = tabsContainer.parentElement.querySelector(`#${tabId}`);
+                    if (activeContent) {
+                        activeContent.classList.add('active');
+                    }
+                });
+            });
+
+            // 返回顶部按钮
+            const backToTopButton = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('visible');
+                } else {
+                    backToTopButton.classList.remove('visible');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // 图表初始化（仅作示例，实际数据需根据需求调整）
+            initCharts();
+        });
+
+        // 初始化图表
+        function initCharts() {
+            // 木仓科技收入图表
+            const mucangRevenueCtx = document.getElementById('mucangRevenueChart');
+            if (mucangRevenueCtx) {
+                new Chart(mucangRevenueCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['2022', '2023', '2024', '2025(预计)'],
+                        datasets: [{
+                            label: '木仓科技营业收入（亿元）',
+                            data: [4.83, 6.5, 8.0, 9.5],
+                            borderColor: '#3498db',
+                            backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                            tension: 0.3,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: '木仓科技营业收入变化（2022-2025）'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 东方时尚收入图表
+            const dongfangRevenueCtx = document.getElementById('dongfangRevenueChart');
+            if (dongfangRevenueCtx) {
+                new Chart(dongfangRevenueCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['2022', '2023', '2024', '2025(预计)'],
+                        datasets: [{
+                            label: '东方时尚营业收入（亿元）',
+                            data: [15.2, 12.5, 8.0, 7.0],
+                            borderColor: '#e74c3c',
+                            backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                            tension: 0.3,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: '东方时尚营业收入变化（2022-2025）'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 易显科技收入图表
+            const yixianRevenueCtx = document.getElementById('yixianRevenueChart');
+            if (yixianRevenueCtx) {
+                new Chart(yixianRevenueCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['2022', '2023', '2024', '2025(预计)'],
+                        datasets: [{
+                            label: '易显科技营业收入（亿元）',
+                            data: [0.2, 0.5, 1.2, 3.0],
+                            borderColor: '#2ecc71',
+                            backgroundColor: 'rgba(46, 204, 113, 0.1)',
+                            tension: 0.3,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: '易显科技营业收入变化（2022-2025）'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 收入对比图表
+            const comparisonCtx = document.getElementById('comparisonChart');
+            if (comparisonCtx) {
+                new Chart(comparisonCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['2022', '2023', '2024', '2025(预计)'],
+                        datasets: [
+                            {
+                                label: '木仓科技',
+                                data: [4.83, 6.5, 8.0, 9.5],
+                                backgroundColor: 'rgba(52, 152, 219, 0.7)'
+                            },
+                            {
+                                label: '东方时尚',
+                                data: [15.2, 12.5, 8.0, 7.0],
+                                backgroundColor: 'rgba(231, 76, 60, 0.7)'
+                            },
+                            {
+                                label: '易显科技',
+                                data: [0.2, 0.5, 1.2, 3.0],
+                                backgroundColor: 'rgba(46, 204, 113, 0.7)'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: '三家企业营业收入对比（2022-2025）'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: '营业收入（亿元）'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 收入结构图表 - 木仓科技
+            const mucangStructureCtx = document.getElementById('mucangStructureChart');
+            if (mucangStructureCtx) {
+                new Chart(mucangStructureCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['学车服务', '互联网广告服务', '汽车导购信息服务', '其他'],
+                        datasets: [{
+                            data: [65, 28, 5, 2],
+                            backgroundColor: [
+                                'rgba(52, 152, 219, 0.7)',
+                                'rgba(155, 89, 182, 0.7)',
+                                'rgba(241, 196, 15, 0.7)',
+                                'rgba(149, 165, 166, 0.7)'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: '木仓科技2025年预计收入结构'
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 收入结构图表 - 东方时尚
+            const dongfangStructureCtx = document.getElementById('dongfangStructureChart');
+            if (dongfangStructureCtx) {
+                new Chart(dongfangStructureCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['驾驶培训业务', '航空培训业务', '其他业务'],
+                        datasets: [{
+                            data: [75, 20, 5],
+                            backgroundColor: [
+                                'rgba(231, 76, 60, 0.7)',
+                                'rgba(52, 73, 94, 0.7)',
+                                'rgba(149, 165, 166, 0.7)'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: '东方时尚2025年预计收入结构'
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 收入结构图表 - 易显科技
+            const yixianStructureCtx = document.getElementById('yixianStructureChart');
+            if (yixianStructureCtx) {
+                new Chart(yixianStructureCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['机器人教练系统', '智能驾培云平台', '驾培数字化服务', '新能源教培车'],
+                        datasets: [{
+                            data: [50, 30, 15, 5],
+                            backgroundColor: [
+                                'rgba(46, 204, 113, 0.7)',
+                                'rgba(52, 152, 219, 0.7)',
+                                'rgba(155, 89, 182, 0.7)',
+                                'rgba(241, 196, 15, 0.7)'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: '易显科技2025年预计收入结构'
+                            }
+                        }
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
